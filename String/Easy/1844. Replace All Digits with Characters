@@ -1,0 +1,21 @@
+class Solution {
+public:
+
+    char shift(char c, int x) {
+        return c + (x - '0');
+    }
+
+    string replaceDigits(string s) {
+        int n = s.size();
+        string newstring = "";
+
+        for(int i=1 ; i<n ; i+=2){
+            newstring += s[i-1];
+            newstring += shift(s[i-1],s[i]);
+        }
+        if(n % 2 == 1)
+            newstring += s[n-1];
+
+        return newstring;
+    }
+};
