@@ -1,0 +1,21 @@
+class Solution {
+public:
+    int maxSubArray(vector<int>& nums) {
+        int r=0;
+        int Lsum=nums[0];
+        int sum=0;
+        int n = nums.size();
+        while(r<n){
+            sum+=nums[r];
+            if(sum>Lsum){
+                Lsum = sum;
+            }
+            if(sum<0){
+                sum=0;
+            }
+            r++;
+        }
+
+        return Lsum;
+    }
+};
