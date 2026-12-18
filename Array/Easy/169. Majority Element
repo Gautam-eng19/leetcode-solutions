@@ -1,0 +1,41 @@
+1st ->
+
+class Solution {
+public:
+    int majorityElement(vector<int>& nums) {
+        int ele =0;
+        unordered_map<int,int> mpp;
+        for(int num : nums){
+            mpp[num]++;
+            if(mpp[num]>nums.size()/2){
+                ele = num;
+                return ele;
+            }
+        }
+        return ele;
+    }
+};
+
+
+
+2nd ->
+
+class Solution {
+public:
+    int majorityElement(vector<int>& nums) {
+        int major =0;
+        int count=0;
+        for(int num : nums){
+            if(count==0){
+                major = num;
+            }
+            if(num == major){
+                count++;
+            }
+            else{
+                count--;
+            }
+        }
+        return major;   
+    }
+};
