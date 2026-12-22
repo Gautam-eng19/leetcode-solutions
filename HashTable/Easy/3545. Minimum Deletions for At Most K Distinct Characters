@@ -1,0 +1,29 @@
+1 -->
+
+
+class Solution {
+public:
+    int minDeletion(string s, int k) {
+        unordered_map<int , int> map;
+        int count =0;
+        for(int i =0 ; i<s.size() ; i++){
+            map[s[i]]++;
+        }
+        while(map.size()>k){
+            int Min = INT_MAX;
+            int Char;
+            for(auto it : map){
+                if(it.second < Min) {
+                    Min = it.second;
+                    Char = it.first;
+                }
+            }
+            count += Min;
+            map.erase(Char);
+        }
+        return count;
+    }
+};
+
+
+
