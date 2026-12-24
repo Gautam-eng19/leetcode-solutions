@@ -4,3 +4,27 @@ public:
         return sqrt(n);
     }
 };
+
+2->> (THIS ANSWER WILL GIVE TLE)
+
+class Solution {
+public:
+    int bulbSwitch(int n) {
+        vector<bool> isOn(n,false); 
+        int count =0;
+        for(int i = 1 ; i <= n ; i++){
+            int j = 1;
+            while(i*j <= n){
+                isOn[i*j - 1] = !isOn[i*j - 1];
+                j++;
+            }
+        }
+        
+        for(bool l : isOn){
+            if(l == true){
+                count++;
+            }
+        }
+        return count;
+    }
+};
