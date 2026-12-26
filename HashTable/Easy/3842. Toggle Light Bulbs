@@ -1,0 +1,21 @@
+class Solution {
+public:
+    vector<int> toggleLightBulbs(vector<int>& bulbs) {
+        vector<int> onbulb;
+        unordered_map<int,bool> map;
+        for(int bulb : bulbs){
+            if(map[bulb]){
+                map[bulb] = !map[bulb];
+                continue;
+            }
+            map[bulb] = true;
+        }
+        for(auto it: map){
+            if(it.second == true){
+                onbulb.push_back(it.first);
+            }
+        }
+        sort(onbulb.begin() , onbulb.end());
+        return onbulb;
+    }
+};
