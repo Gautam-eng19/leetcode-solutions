@@ -1,0 +1,19 @@
+class Solution {
+public:
+    int secondHighest(string s) {
+        int Max = -1 , top = -1 , Sec = -1;
+        for(char x : s){
+            if(isdigit(x)){
+                top = x - '0';
+                if(top > Max) {
+                    Sec = Max;
+                    Max = top;
+                }
+                else if(top > Sec && top < Max) {
+                    Sec = top;
+                }
+            }
+        }
+        return Sec;
+    }
+};
